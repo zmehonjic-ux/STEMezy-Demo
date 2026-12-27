@@ -1,19 +1,43 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>STEMezy | Interactive maths and physics</title>
-<meta name="description" content="Solve incomplete quadratic equations with two animated teachers. Explore the inside of an electric motor in 3D.">
+<meta name="description" content="Solve incomplete quadratic equations with two animated teachers. Try the practice lab and explore six short films about physics, engineering and geometry.">
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#faf9f4;color:#112548;font:17px/1.55 system-ui,sans-serif}main,header,footer{width:min(1110px,90%);margin:auto}header,nav,.brand{display:flex;align-items:center;gap:24px}header{justify-content:space-between;padding:20px 0;border-bottom:1px solid #ced4d4}a{color:inherit;text-underline-offset:5px}nav a,.brand{text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}.brand{font-size:26px;letter-spacing:-1.4px;gap:0}.brand span{color:#00766c}.brand svg{margin-right:9px}nav{font-size:15px}
 section{padding:clamp(38px,6vw,84px) 0;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;border-bottom:1px solid #ced4d4}h1,h2{line-height:1.06;letter-spacing:-.05em;margin:16px 0}h1{font-size:clamp(42px,5.1vw,69px)}h2{font-size:clamp(32px,3.8vw,50px)}p{color:#435467;max-width:52ch}small{display:block;color:#08675f;text-transform:uppercase;font-size:12px;letter-spacing:.13em;font-weight:750}.cta{display:inline-block;background:#10274b;color:white;text-decoration:none;padding:14px 22px;border-radius:10px;font-weight:650;margin:10px 0}.cta:hover{background:#00675f}.note{font-size:14px;margin:6px 0}.board{background-color:#103935;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:29px 29px;padding:clamp(22px,3vw,40px);border-radius:18px;color:white;text-align:center;box-shadow:0 8px 0 #c8925b,0 24px 35px -22px #162e37a0}.board small{color:#99e6d4}.eq{font:italic 62px Georgia,serif;margin:22px auto}.choices{display:flex;gap:10px;justify-content:center}button{font:600 18px system-ui;color:white;border:1px solid #90b9af;border-radius:9px;background:#184b45;min-width:24%;padding:11px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#ffda82;color:#153c36}#reply{display:grid;place-items:center;color:#ffedbf;font-size:16px;min-height:5em;margin:13px 0 0}video{width:min(100%,300px);aspect-ratio:9/16;border-radius:20px;justify-self:center;background:#10274b}footer{padding:32px 0;font-size:14px}a:focus-visible,button:focus-visible{outline:3px solid #ea8c33;outline-offset:4px}
 @media(max-width:760px){section{grid-template-columns:1fr;gap:28px}nav{gap:12px;font-size:13px}.brand{font-size:21px}header{gap:8px}.brand svg{width:27px;margin-right:5px}#physics video{order:2}#reply{min-height:6em}nav a:last-child{display:none}}
 @media(max-width:540px){header{flex-wrap:wrap}nav{flex-wrap:wrap}nav a:last-child{display:inline}}
+#physics{grid-template-columns: minmax(280px,.85fr) minmax(0,1.15fr);scroll-margin-top:8px}
+.cinema{background:#10274b;border-radius:24px;display:grid;place-items:center;padding:16px;background-image:radial-gradient(#2d4866 1px,transparent 1px);background-size:16px 16px}
+#film{display:block;width:min(100%,365px,43vh);max-height:80vh;background:#0b1932;object-fit:contain;border-radius:13px}
+.guide h2{font-size:clamp(30px,3.4vw,43px)}.guide p{margin:12px 0;font-size:16px}
+#prediction summary{font-weight:650;cursor:pointer;color:#00675c}
+.films{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
+.films a{display:grid;grid-template-columns:36px 1fr;align-items:center;column-gap:10px;padding:9px;border:1px solid #cad7d5;border-radius:12px;background:white;text-decoration:none;font-size:14px;font-weight:680;line-height:1.25}
+.films img{grid-row:1/3;border-radius:5px;object-fit:cover}
+.films time{font-size:12px;color:#496277;font-variant-numeric:tabular-nums}
+.films a[aria-current]{background:#d8f5eb;box-shadow:inset 0 0 0 1px #00766c;border-color:#00766c}
+.films a:hover{border-color:#00766c}
+@media(max-width:760px){#physics{grid-template-columns:1fr;padding:28px 0}.cinema{padding:10px}#film{width:min(100%,33vh)}.films a{padding:6px;column-gap:6px;font-size:13px}.films{gap:6px}.guide h2{margin:9px 0}}
+@media(max-width:360px){.films{grid-template-columns:1fr}}
 </style></head><body>
-<header><a class="brand" href="./"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" fill="#112548" rx="10"/><path d="M28 10H15Q5 17 20 20T25 30H11" stroke="#51ebd5" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="31" cy="8" r="3" fill="#ffda82"/></svg>STEM<span>ezy</span></a><nav><a href="lab.html">Try Lab</a><a href="#physics">Physics</a><a href="#teaching">Teaching</a><a href="#about">About</a></nav></header>
+<header><a class="brand" href="./"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" fill="#112548" rx="10"/><path d="M28 10H15Q5 17 20 20T25 30H11" stroke="#51ebd5" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="31" cy="8" r="3" fill="#ffda82"/></svg>STEM<span>ezy</span></a><nav><a href="lab.html">Try Lab</a><a href="#physics">Films</a><a href="#teaching">Teaching</a><a href="#about">About</a></nav></header>
 <main><section><div><small>Interactive classroom &nbsp; / &nbsp; Algebra</small><h1>One answer.<br>Is it enough?</h1><p>Solve incomplete quadratic equations with two animated teachers at one board. Your answers shape their next questions.</p>
 <a class="cta" href="lesson.html">Start the lesson &nbsp; →</a><p class="note">English voice and captions · No sign-in</p><p class="note">Lesson attempts stay in this browser.</p></div>
 <div class="board"><small>Try a question</small><div class="eq">x² = 16</div>Which values solve the equation?<div class="choices" style="margin-top:18px"><button>4</button><button>−4</button><button>4 and −4</button></div><p id="reply" aria-live="polite">Choose an answer to get feedback.</p></div></section>
 <section id="lab"><div><small>STEMezy Lab &nbsp; / &nbsp; 1-minute demo</small><h2>Right product.<br>Wrong roots?</h2><p>Two numbers multiply to 6. Does that make them the roots of x² − 5x + 6 = 0?</p><a class="cta" href="lab.html">Try the Lab &nbsp; →</a><p class="note">English and Serbian · No installation or sign-in</p></div><div><small>From a first try to a fresh problem</small><p>Enter <strong>1; 6</strong> to see the feedback. Revise your answer and choose an explanation. Then solve a different equation on your own.</p><p>Open <strong>Teacher view</strong> to see which answers followed a prompt and which came independently. The record clears when you reload.</p></div></section>
-<section id="physics"><video src="motor.mp4" poster="motor.jpg" controls playsinline preload="none" aria-label="How an electric motor works, narrated in English with on-screen captions"></video><div><small>Physics &nbsp; / &nbsp; 3D film &nbsp; / &nbsp; 1:35</small><h2>What keeps the motor turning?</h2><p>Look inside an electric motor. Follow the coil between the magnets and watch what happens when the torque briefly drops to zero.</p><details><summary>Pause and predict</summary><p>Would the rotor stop at that instant? Its inertia carries it through. The split-ring commutator reverses the current every half-turn so the torque keeps acting in the same rotational direction.</p></details></div></section>
+<section id="physics" aria-labelledby="films-title">
+<div class="cinema"><video id="film" src="motor.mp4" poster="motor-cover.jpg" controls playsinline preload="none" aria-label="Electric motor"></video></div>
+<div class="guide"><small id="number">STEMezy Studio · Film 01 / 06</small>
+<h2 id="films-title">What keeps the motor turning?</h2><p id="synopsis">Look inside a DC motor. Follow the coil between the magnets and watch what happens when the turning force briefly disappears.</p>
+<details id="prediction"><summary id="prompt">Why doesn’t the rotor stop when the torque drops to zero?</summary><p id="explanation">Inertia carries the moving rotor through that instant. The split-ring commutator reverses the current every half-turn so the torque keeps acting in the same rotational direction.</p></details>
+<div class="films" aria-label="Choose a film"><a id="film-motor" href="#film-motor" aria-current="true"><img src="motor-cover.jpg" width="36" height="48" loading="lazy" alt=""><span>Electric motor</span><time>1:35</time></a>
+<a id="film-generator" href="#film-generator" ><img src="generator-cover.jpg" width="36" height="48" loading="lazy" alt=""><span>Electric generator</span><time>1:43</time></a>
+<a id="film-compare" href="#film-compare" ><img src="compare-cover.jpg" width="36" height="48" loading="lazy" alt=""><span>Motor vs generator</span><time>1:38</time></a>
+<a id="film-earth" href="#film-earth" ><img src="earth-cover.jpg" width="36" height="48" loading="lazy" alt=""><span>Measuring Earth</span><time>1:02</time></a>
+<a id="film-pyramid" href="#film-pyramid" ><img src="pyramid-cover.jpg" width="36" height="48" loading="lazy" alt=""><span>Thales and the pyramid</span><time>0:54</time></a>
+<a id="film-jack" href="#film-jack" ><img src="jack-cover.jpg" width="36" height="48" loading="lazy" alt=""><span>Hydraulic jack</span><time>1:01</time></a></div>
+</div></section>
 <section id="teaching"><div><small>Teaching approach</small><h2>Where did zero go?</h2><p>One teacher suggests dividing x² − 5x = 0 by x. The other asks when that step is allowed. Try zero in the original equation before deciding.</p></div><div><p>Dividing by x assumes x ≠ 0. Factoring gives x(x − 5) = 0 and keeps both solutions, 0 and 5.</p><p>The lesson records a first attempt separately from a correction after a hint. A fresh equation gives the learner a chance to try independently.</p><a href="https://github.com/zmehonjic-ux/STEMezy-Lab/blob/main/docs/interactive-quadratics.md">Read the teacher walkthrough ↗</a></div></section>
 <section id="about"><div><small>About the creator</small><h2>Zlatko Mehonjić</h2></div><div><p>I’ve taught secondary mathematics since 2010. I built STEMezy around questions I ask in class when a student’s answer is correct but incomplete.</p><p class="note">This prototype uses scripted feedback, synthetic voices and AI-assisted development.</p></div></section></main>
 <footer>STEMezy &nbsp; · &nbsp; <a href="lesson.html">Interactive classroom</a> · <a href="lab.html">Practice lab</a></footer>
@@ -21,4 +45,44 @@ section{padding:clamp(38px,6vw,84px) 0;display:grid;grid-template-columns:1fr 1f
 const answers=['Four works. Could another number have the same square?','Yes, (−4)² = 16. Have you found every solution?','Both work! Since (x − 4)(x + 4) = 0, these are the only two solutions.'];
 const buttons=document.querySelectorAll('.choices button');
 buttons.forEach((b,i)=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{buttons.forEach(a=>a.setAttribute('aria-pressed',String(a===b)));document.getElementById('reply').textContent=answers[i]}});
+const films=[["motor","Electric motor","1:35","What keeps the motor turning?","Look inside a DC motor. Follow the coil between the magnets and watch what happens when the turning force briefly disappears.","Why doesn’t the rotor stop when the torque drops to zero?","Inertia carries the moving rotor through that instant. The split-ring commutator reverses the current every half-turn so the torque keeps acting in the same rotational direction."],["generator","Electric generator","1:43","Can motion light a bulb?","Watch what happens when a coil turns in a magnetic field. Follow the energy from the spinning shaft to the light bulb.","Does a voltage always mean a current is flowing?","A changing magnetic flux can induce a voltage across an open circuit. A sustained current through the bulb requires a closed path."],["compare","Motor vs generator","1:38","Can one machine do both jobs?","E and Zy swap the input and output. Look for what changes when a motor becomes a generator.","Could a generator keep its own motor running forever?","Some energy escapes as heat and sound. With no outside energy source, the system slows down. A bulb would draw even more energy."],["earth","Measuring Earth","1:02","How big is Earth?","Follow Eratosthenes from a well in Syene to a shadow in Alexandria. One small angle connects two cities to the whole planet.","How much of a circle is 7.2°?","Divide 360 by 7.2 to get 50. In this model, a roughly 800 km arc is one fiftieth of the circumference. That gives about 40,000 km."],["pyramid","Thales and the pyramid","0:54","How tall is the pyramid?","A stick casts a shadow exactly as long as it is tall. See how the same sunlight lets us measure a pyramid without climbing it.","Where does the shadow measurement begin?","Measure from the point directly below the apex. In this alignment the shadow crosses the midpoint of a side, so add half the base width to the visible length. That gives 115 m + 31.5 m = 146.5 m."],["jack","Hydraulic jack","1:01","How can one hand lift a car?","Follow the fluid through two cylinders. A small push creates a much larger force, but there is a trade-off.","Why does the large piston move only a millimetre?","With a hundred times the area, the large piston moves one hundredth as far for the same volume of fluid. A 10 cm input stroke gives 1 mm of lift in this ideal model."]];
+const player=document.getElementById('film'), gallery=document.getElementById('physics');
+const links=Array.from(gallery.querySelectorAll('.films a'));
+let chosen=0;
+function chooseFilm(i,scroll){
+ const [key,name,duration,title,story,question,answer]=films[i];
+ if(i!==chosen){
+  player.pause();
+  player.replaceChildren();
+  player.poster=key+'-cover.jpg';
+  player.src=key+'.mp4';
+  player.setAttribute('aria-label',name);
+  if(i>=2){
+   const track=document.createElement('track');
+   Object.assign(track,{src:key+'.vtt',kind:'captions',srclang:'en',label:'English'});
+   player.append(track);
+  }
+  player.load();
+  chosen=i;
+ }
+ links.forEach((link,j)=>j===i?link.setAttribute('aria-current','true'):link.removeAttribute('aria-current'));
+ for(const [id,value] of Object.entries({number:'STEMezy Studio · Film 0'+(i+1)+' / 06','films-title':title,synopsis:story,prompt:question,explanation:answer}))document.getElementById(id).textContent=value;
+ document.getElementById('prediction').open=false;
+ if(scroll)gallery.scrollIntoView({block:'start'});
+}
+function routeFilm(){
+ const i=links.findIndex(a=>a.hash===location.hash);
+ if(i>=0)chooseFilm(i,true);
+ else if(location.hash==='#physics')chooseFilm(0,false);
+}
+links.forEach((link,i)=>link.addEventListener('click',event=>{
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+ chooseFilm(i,true);
+ player.focus({preventScroll:true});
+}));
+addEventListener('hashchange',routeFilm);
+addEventListener('load',routeFilm);
+routeFilm();
 </script></body></html>

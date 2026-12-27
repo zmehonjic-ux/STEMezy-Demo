@@ -1,6 +1,6 @@
 # STEMezy Demo
 
-[Open the demo](https://zmehonjic-ux.github.io/STEMezy-Demo/) · [Try the Lab](https://zmehonjic-ux.github.io/STEMezy-Demo/lab.html) · [Start the interactive lesson](https://zmehonjic-ux.github.io/STEMezy-Demo/lesson.html) · [Watch the electric motor](https://zmehonjic-ux.github.io/STEMezy-Demo/#physics)
+[Open the demo](https://zmehonjic-ux.github.io/STEMezy-Demo/) · [Try the Lab](https://zmehonjic-ux.github.io/STEMezy-Demo/lab.html) · [Start the interactive lesson](https://zmehonjic-ux.github.io/STEMezy-Demo/lesson.html) · [Browse six STEM films](https://zmehonjic-ux.github.io/STEMezy-Demo/#physics)
 
 ## Can you spot what a learner got right?
 
@@ -14,9 +14,16 @@ When the class reaches **x² = 16**, try entering just **4**. Watch how the two 
 
 [Read the teacher walkthrough](https://github.com/zmehonjic-ux/STEMezy-Lab/blob/main/docs/interactive-quadratics.md)
 
-## Inside an electric motor
+## Six films with E and Zy
 
-Follow the coil through a half-turn in this 95-second 3D film. Can you explain why the rotor keeps turning when the torque briefly drops to zero?
+Choose a film, make a prediction and open the question to check your reasoning. Only the selected film is loaded for playback.
+
+- [Electric motor](https://zmehonjic-ux.github.io/STEMezy-Demo/#film-motor) (1:35)
+- [Electric generator](https://zmehonjic-ux.github.io/STEMezy-Demo/#film-generator) (1:43)
+- [Motor vs generator](https://zmehonjic-ux.github.io/STEMezy-Demo/#film-compare) (1:38)
+- [Measuring Earth](https://zmehonjic-ux.github.io/STEMezy-Demo/#film-earth) (1:02)
+- [Thales and the pyramid](https://zmehonjic-ux.github.io/STEMezy-Demo/#film-pyramid) (0:54)
+- [Hydraulic jack](https://zmehonjic-ux.github.io/STEMezy-Demo/#film-jack) (1:01)
 
 ## Using the demo
 
