@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>STEMezy Lab · Quadratics</title>
+<style>
+*{box-sizing:border-box}body{background:#f9f8f3;color:#12294a;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(1020px,92%);margin:auto}nav,.row,header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #ccd4d4}strong{font-size:25px;letter-spacing:-1.3px}strong span,b{color:#006e62}
+small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:#006e62}
+h1{font-size:clamp(29px,4.7vw,51px);line-height:1.09;letter-spacing:-.048em;margin:9px 0 0}
+h2{font-size:21px;letter-spacing:-.03em;margin:0 0 12px}header{margin:clamp(22px,4vw,42px) 0 24px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start}
+article,aside,details{border-radius:18px;background:white;border:1px solid #d4deda;overflow:hidden}
+.board{padding:28px 16px;text-align:center;background-color:#103d39;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:26px 26px;color:white;border-bottom:5px solid #e4b272}
+.board small{color:#a3eddb}.math{font:clamp(31px,5vw,48px) Georgia,serif;margin:12px 0}
+.pad,aside,details{padding:clamp(16px,3vw,26px)}p{margin:6px 0 14px;color:#45566c}
+button,input,select{font:inherit;border-radius:10px;padding:11px 14px;border:1px solid #b5c7c8;background:white;color:inherit;max-width:100%}
+button,select,summary{cursor:pointer;font-weight:600}button:hover{background:#e5f4ef}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #da8816;outline-offset:2px}
+button.go{background:#11294b;color:white;border-color:#11294b}button.go:hover{background:#006d64}
+button.ch{display:block;text-align:left;width:100%;margin:8px 0}
+button:disabled{opacity:.6;cursor:default}input{width:100%;font-size:20px;margin:8px 0}label{font-weight:600}
+.note,footer{font-size:14px;color:#506176}.msg{background:#e9f6f1;border-left:4px solid #00776a;padding:14px;border-radius:7px;margin-top:16px}
+.msg:empty{display:none}aside h2{margin-top:8px}.step{border-top:1px solid #e0e6e4;padding:14px 0}.step:last-child{padding-bottom:0}
+.step p{font-size:14px;margin:4px 0}.active{color:#006c61;font-weight:700}details{margin-top:18px}summary{font-size:17px}
+li{margin:8px 0;overflow-wrap:anywhere}footer{margin:22px 0 36px}.minor,select{font-size:14px;padding:8px 12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:14px}header{margin:19px 0}.board{padding:18px 8px}nav{padding:12px 0}.math{margin:8px 0}.pad,aside,details{padding:16px}button{padding:10px}.row{justify-content:flex-start}strong{font-size:22px}}
+@media(max-width:480px){nav .row{gap:5px}nav{gap:6px}.minor,select{padding:8px;font-size:13px}strong{font-size:20px}.math{font-size:29px}header{gap:8px}}
+nav a{color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}
+#continue{display:flex;gap:10px;flex-wrap:wrap}#continue:empty{display:none}
+#meter{display:flex;gap:6px;margin:14px 0 18px}#meter span{height:7px;background:#e1e9e7;flex:1;border-radius:6px}
+#meter .passed{background:#00786a}#meter .current{background:#d59426}
+#progress{font-size:14px;font-weight:600}#controls .ch:disabled{opacity:1;cursor:default}
+#controls .ch[aria-pressed=true]{background:#e4f2f0;border-color:#006e62}
+#feedback:focus{outline:2px solid #006e62}#feedback{overflow-wrap:anywhere}
+@media(max-width:720px){.grid>*{min-width:0}.math{font-variant-numeric:lining-nums}}
+</style></head><body><main>
+<nav><a href="index.html" aria-label="STEMezy home"><strong>STEM<span>ezy</span> Lab</strong></a><div class="row"><select aria-label="Language / Jezik" id="lang"><option value="en">English</option><option value="sr">Srpski</option></select><button id="reset" class="minor"></button></div></nav>
+<header><div><small id="badge"></small><h1 id="heading"></h1></div><select aria-label="Topic / Tema" id="topic"></select></header>
+<div class="grid"><article><div class="board"><small id="phase"></small><div class="math" id="equation"></div><div id="instruction"></div></div>
+<div class="pad"><div id="controls"></div><div id="feedback" role="status" class="msg"></div><div id="continue"></div></div></article>
+<aside><small id="tracker"></small><h2 id="subtitle"></h2><div id="progress"></div><div id="meter" aria-hidden="true"></div><div id="steps"></div></aside></div>
+<details id="report"><summary id="summary"></summary><div id="records"></div></details>
+<footer id="disclosure"></footer></main>
+<script>
+'use strict';
+const cases=[
+ {name:['Sum and product','Zbir i proizvod'],title:['Is the product enough?','Da li je proizvod dovoljan?'],
+ roots:[[2,3],[2,5],[3,4],[4,5],[2,7],[5,6],[3,7]],
+ probe:['Why isn’t a product of 6 enough to prove the roots are 2 and 3?','Zašto proizvod 6 nije dovoljan dokaz da su rešenja 2 i 3?'],
+ choices:[['Every pair with product 6 works.','Svaki par sa proizvodom 6 odgovara.'],['1 and 6 also give 6, but their sum is 7.','I 1 i 6 daju 6, ali njihov zbir je 7.'],['The roots must be equal.','Rešenja moraju biti jednaka.']],
+ correct:1, why:['Both conditions matter. The roots must add to 5 and multiply to 6.','Oba uslova su važna. Zbir mora biti 5, a proizvod 6.'],
+ tip:['Try 1; 6 to see what happens when only the product matches.','Probaj 1; 6 da vidiš šta se dešava kada odgovara samo proizvod.']},
+ {name:['Zero product','Nulti proizvod'],title:['Where did zero go?','Gde je nestala nula?'],
+ roots:[[0,5],[0,-4],[0,7],[0,-3],[0,8],[0,-6],[0,9]],
+ probe:['What goes wrong if you divide both sides by x?','Šta se gubi ako obe strane podeliš sa x?'],
+ choices:[['You assume x is nonzero and lose one solution.','Pretpostavljaš da x nije nula i gubiš jedno rešenje.'],['You change the sign of 5.','Menjaš znak broja 5.'],['Nothing. Division by x is always valid.','Ništa. Deljenje sa x je uvek dozvoljeno.']],
+ correct:0,why:['Division by x assumes x ≠ 0. Factoring gives x(x − 5) = 0 and keeps both roots.','Deljenje sa x zahteva x ≠ 0. Oblik x(x − 5) = 0 čuva oba rešenja.'],
+ tip:['Try 5 alone, as if you had divided both sides by x.','Probaj samo 5, kao da si obe strane podelio sa x.']},
+ {name:['Square roots','Kvadratni koreni'],title:['Is one root enough?','Da li je jedno rešenje dovoljno?'],
+ roots:[[-4,4],[-7,7],[-5,5],[-3,3],[-9,9],[-6,6],[-8,8]],
+ probe:['Why does x² = 16 have two roots when √16 is 4?','Zašto x² = 16 ima dva rešenja ako je √16 jednako 4?'],
+ choices:[['√16 itself has two values.','Sam izraz √16 ima dve vrednosti.'],['Negative numbers cannot be squared.','Negativni brojevi ne mogu da se kvadriraju.'],['√16 is nonnegative, but both 4 and −4 square to 16.','√16 je nenegativan, a i 4 i −4 na kvadrat daju 16.']],
+ correct:2,why:['The square root symbol gives the nonnegative value. The equation asks for every number whose square is 16.','Simbol korena daje nenegativnu vrednost. Jednačina traži sve brojeve čiji je kvadrat 16.'],
+ tip:['Try 4 alone to check whether the set is complete.','Unesi samo 4 da proveriš da li je skup potpun.']}
+];
+function equation([a,b]){
+ const term=(n,s)=>n===0?'':(n<0?' − ':' + ')+(Math.abs(n)===1&&s?'':Math.abs(n))+s;
+ return 'x²'+term(-a-b,'x')+term(a*b,'')+' = 0';
+}
+function parseRoots(raw){
+ const parts=raw.replaceAll('−','-').split(';').map(v=>v.trim());
+ if(parts.length>2||parts.some(v=>!/^[-+]?\d{1,5}$/.test(v)))return null;
+ return [...new Set(parts.map(Number))].sort((a,b)=>a-b);
+}
+function grade([a,b],r){
+ if(!r)return 'invalid';
+ if(r.length===1)return [a,b].includes(r[0])?'missing':'wrong';
+ const [x,y]=r;
+ if((x===a&&y===b)||(x===b&&y===a))return 'right';
+ if([a,b].includes(x)||[a,b].includes(y))return 'partial';
+ if(x*y===a*b)return 'product';
+ if(x+y===a+b)return 'sum';
+ return 'wrong';
+}
+const messages={
+ invalid:['Use one or two integers of up to five digits, separated by a semicolon. This entry was not counted.','Unesi jedan ili dva cela broja do pet cifara, razdvojena tačkom i zarezom. Unos nije uračunat.'],
+ missing:['That value works. Is the set complete?','Ta vrednost odgovara. Da li je skup potpun?'],
+ partial:['One root works. Substitute the other value into the original equation.','Jedno rešenje odgovara. Zameni drugu vrednost u polaznoj jednačini.'],
+ product:['The product matches. Check the sum against the coefficient of x.','Proizvod odgovara. Proveri zbir pomoću koeficijenta uz x.'],
+ sum:['The sum matches. Check the product against the constant term.','Zbir odgovara. Proveri proizvod pomoću slobodnog člana.'],
+ wrong:['Substitute each value. Does the left side become zero?','Zameni svaku vrednost. Da li je leva strana jednaka nuli?'],
+ right:['The full solution set is correct.','Skup rešenja je tačan.'],
+ first:['Independent on the first try','Samostalno iz prvog pokušaja'],
+ retry:['Corrected after feedback','Ispravljeno posle povratne informacije'],
+ aided:['Solved with a hint','Rešeno uz pomoć'],
+ shown:['Worked solution viewed','Pogledano rešenje'],
+ unseen:['No response yet','Još nema odgovora'],
+ pending:['In progress','U toku'],
+ reasonOK:['Correct explanation selected','Izabrano tačno objašnjenje'],
+ reasonNO:['Review the explanation','Proveri obrazloženje'],
+ hint:['Hint','Pomoć']
+};
+function empty(){return {stage:0,rows:[]}}
+function row(i){return {index:i,events:[],status:'unseen',hints:0}}
+function outcome(r){return r.hints?'aided':r.events.length>1?'retry':'first'}
+function record(r,raw){
+ const parsed=parseRoots(raw), code=grade(r.roots,parsed);
+ if(code==='invalid'||r.done)return code;
+ r.events.push({code,raw:raw.trim()});
+ r.done=code==='right';r.status=r.done?outcome(r):'pending';
+ return code;
+}
+function help(r){
+ if(r.done)return;
+ if(r.hints===2){r.status='shown';r.done=true;r.events.push({code:'shown'});return}
+ r.events.push({code:'hint',n:++r.hints});r.status='pending'
+}
+// End of pure exercise logic.
+const $=id=>document.getElementById(id);
+let lang=location.hash.includes('sr')?'sr':'en',topic=0,sessions=cases.map(empty);
+const t=(en,sr)=>lang==='sr'?sr:en, tr=pair=>t(...pair), msg=k=>tr(messages[k]);
+const put=(id,v)=>$(id).textContent=v;
+const element=(parent,tag,label,cls='')=>{let n=document.createElement(tag);n.textContent=label;n.className=cls;parent.append(n);return n};
+function button(parent,label,fn,cls='go'){
+ let b=element(parent,'button',label,cls);b.type='button';b.onclick=fn;return b
+}
+function hintText(r,n){
+ const [a,b]=r.roots;
+ if(a===0)return n===1?t('Factor out x.','Izvuci x ispred zagrade.'):t('Set each factor equal to zero. ','Izjednači svaki činilac sa nulom. ')+'x(x '+(b>0?'− ':'+ ')+Math.abs(b)+') = 0';
+ if(a===-b)return n===1?t('Isolate x².','Izdvoji x².'):t('Consider both signs of ','Razmotri oba znaka za ')+'√'+b*b+'.';
+ return n===1?t('Check both the sum and the product.','Proveri i zbir i proizvod.'):t('Find two integers with sum ','Nađi dva cela broja čiji je zbir ')+(a+b)+t(' and product ', ', a proizvod ')+a*b+'.';
+}
+function describe(r,e){
+ if(e.code==='hint')return msg('hint')+' '+e.n+' · '+hintText(r,e.n);
+ if(e.code==='shown')return msg('shown')+' · '+r.roots.join('; ');
+ if(e.choice!==undefined)return tr(cases[r.topic].choices[e.choice])+' — '+msg(e.code);
+ return e.raw+' → '+msg(e.code)
+}
+function advice(r){
+ if(!r.done)return '';
+ if(r.status==='first')return t('Try a different topic or explain your method aloud.','Promeni temu ili objasni postupak naglas.');
+ return t('Try a fresh equation without a hint before moving on.','Pre prelaska na novu temu pokušaj još jedan zadatak bez pomoći.');
+}
+function render(focus=false){
+ const c=cases[topic],s=sessions[topic],i=s.stage,reason=i===1;
+ const r=s.rows[i]??={...row(i),topic,roots:c.roots[reason?0:i===0?0:i-1]};
+ const phases=[t('Solve','Reši'),t('Explain','Objasni'),t('Try a new equation','Novi zadatak')];
+ const phase=j=>phases[Math.min(2,j)]+(j>2?' · '+(j-1):'');
+ document.documentElement.lang=lang==='sr'?'sr-Latn':'en';$('lang').value=lang;
+ $('topic').replaceChildren(...cases.map((v,j)=>new Option(tr(v.name),j)));$('topic').value=topic;
+ put('reset',t('Reset','Počni iznova'));put('badge',t('Quadratics  /  Practice','Kvadratne jednačine  /  Vežbanje'));
+ put('heading',tr(c.title));put('phase',phase(i));put('equation',equation(r.roots));
+ put('instruction',reason?tr(c.probe):t('Find all real roots.','Nađi sva realna rešenja.'));
+ put('tracker',t('Learning record','Tok vežbe'));put('subtitle',tr(c.name));put('steps','');
+ const checks=s.rows.slice(2).filter(q=>q.done), total=c.roots.length-1;
+ const solo=checks.filter(q=>q.status==='first').length;
+ put('progress',t('New equations completed','Završeni novi zadaci')+' · '+checks.length+'/'+total);
+ put('meter','');
+ for(let k=0;k<total;k++)element($('meter'),'span','',k<checks.length?'passed':k===i-2?'current':'');
+ for(let j=0;j<Math.max(3,s.rows.length);j++){
+ const q=s.rows[j],d=element($('steps'),'div','','step');
+ element(d,'div',(j+1)+'  ·  '+phase(j),j===i?'active':'');
+ element(d,'p',msg(q?.status||'unseen'));
+ if(q&&j!==1&&q.events.length)element(d,'p',t('Attempts ','Pokušaji ')+q.events.filter(e=>e.raw).length+' · '+t('Hints ','Pomoć ')+q.hints);
+ }
+ put('controls','');put('continue','');put('feedback','');
+ const box=$('controls'),last=r.events.at(-1);
+ if(reason){
+ c.choices.forEach((pair,j)=>{
+ let b=button(box,(last?.choice===j?'● ':'')+tr(pair),()=>{
+ r.done=true;r.status=j===c.correct?'reasonOK':'reasonNO';r.events.push({code:r.status,choice:j});render(true)
+ },'ch');b.disabled=!!r.done;b.setAttribute('aria-pressed',String(last?.choice===j));
+ });
+ if(r.done)put('feedback',msg(r.status)+'. '+tr(c.why));
+ }else if(!r.done){
+ let f=element(box,'form','');element(f,'label',t('Your roots','Tvoja rešenja')).htmlFor='roots';
+ const x=element(f,'input','');x.id='roots';x.maxLength=32;x.autocomplete='off';x.placeholder=t('Separate values with ;','Odvoji vrednosti znakom ;');
+ x.value=r.draft||'';x.oninput=()=>r.draft=x.value;
+ element(f,'p',t('Enter integers only. Order does not matter.','Unesi cele brojeve. Redosled nije važan.'),'note');
+ let buttons=element(f,'div','','row');element(buttons,'button',t('Check answer','Proveri odgovor'),'go').type='submit';
+ button(buttons,r.hints===2?t('Show roots','Prikaži rešenja'):msg('hint')+' '+r.hints+'/2',()=>{help(r);render(true)},'');
+ f.onsubmit=e=>{e.preventDefault();if(record(r,x.value)==='invalid'){put('feedback',msg('invalid'));x.focus();return}render(true)};
+ if(last)put('feedback',describe(r,last));
+ if(focus){x.focus();x.select()}
+ }else{
+ element(box,'h2',r.roots.join(' ; '));put('feedback',msg(r.status)+'. '+(i>=2?advice(r):t('Now check the reasoning.','Sada proveri obrazloženje.')));
+ }
+ if(r.done){
+ let dest=$('continue');dest.style.marginTop='14px';
+ if(i<c.roots.length)button(dest,i===0?t('Explain why →','Objasni zašto →'):i===1?t('Try it independently →','Pokušaj samostalno →'):t('Another equation →','Još jedan zadatak →'),()=>{s.stage++;render(true)});
+ else {
+ put('feedback',msg(r.status)+'. '+t('Topic complete. New equations solved on the first try without hints','Tema je završena. Novi zadaci rešeni iz prvog pokušaja bez pomoći')+' · '+solo+'/'+total+'.');
+ const next=[1,2].map(k=>(topic+k)%cases.length).find(j=>!sessions[j].rows[cases[j].roots.length]?.done);
+ if(next!==undefined)button(dest,t('Continue · ','Nastavi · ')+tr(cases[next].name),()=>{topic=next;render();$('heading').scrollIntoView()});
+ button(dest,t('Review your work','Pregledaj svoj rad'),()=>{$('report').open=true;$('report').scrollIntoView()},next===undefined?'go':'');
+ }
+ if(focus)dest.firstChild.focus()
+ }else if(reason&&focus){
+ box.querySelector('button').focus()
+ }
+ if(i===0&&!last){const d=element(box,'details','');element(d,'summary',t('Testing the demo?','Isprobavaš demo?'));element(d,'p',tr(c.tip))}
+ put('summary',t('Teacher view · Review attempts','Nastavnički pregled · Pokušaji'));put('records','');
+ const rec=$('records');element(rec,'p',t('The explanation is a multiple-choice check. A correct choice alone does not establish mastery.','Obrazloženje se bira među ponuđenim odgovorima. Tačan izbor sam po sebi ne dokazuje savladanost.'));
+ let lines=[];
+ sessions.forEach((v,j)=>v.rows.forEach(q=>{
+ if(!q.events.length)return;
+ const title=tr(cases[j].name)+' · '+phase(q.index)+' · '+equation(q.roots);
+ element(rec,'b',title);const list=element(rec,'ol','');
+ lines.push(title);
+ for(const e of q.events){const line=describe(q,e);element(list,'li',line);lines.push(line)}
+ lines.push(msg(q.status),'');
+ if(q.index>1&&q.done)element(rec,'p',advice(q))
+ }));
+ for(const v of sessions){
+ const [start,why,...later]=v.rows;
+ if(!why?.done)continue;
+ const independent=later.filter(z=>z.status==='first').length;
+ const closed=later.filter(z=>z.done).length;
+ const note=why.status==='reasonNO'?t('Ask the learner to explain the original step in their own words.','Traži da učenik svojim rečima objasni početni korak.'):!independent?t('Check the same idea on a fresh equation without hints.','Proveri istu ideju novom jednačinom bez pomoći.'):t('Ask the learner to write a new example and justify both roots.','Traži da učenik sastavi novi primer i obrazloži oba rešenja.');
+ const evidence=tr(cases[start.topic].name)+' · '+t('New equations solved independently on the first try','Nove jednačine rešene samostalno iz prvog pokušaja')+' '+(closed?independent+'/'+closed:t('— no completed checks','— nema završenih provera'))+'. '+note;
+ element(rec,'p',evidence,'msg');lines.push(evidence);
+}
+if(!lines.length)element(rec,'p',t('Your first attempt will appear here.','Ovde će se pojaviti prvi pokušaj.'));
+ else button(rec,t('Download record (.txt)','Preuzmi pregled (.txt)'),()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='STEMezy-session.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ });
+ put('disclosure',t('Rule-based feedback · No sign-in or AI calls. Work stays in this tab and clears on reload.','Povratne informacije po pravilima · Bez prijave i AI poziva. Osvežavanje stranice briše rad iz ove kartice.'));
+}
+$('topic').onchange=e=>{topic=Number(e.target.value);render()};
+$('lang').onchange=e=>{lang=e.target.value;render()};
+$('reset').onclick=()=>{if(confirm(t('Clear all attempts in this tab?','Obrisati sve pokušaje u ovoj kartici?'))){sessions=cases.map(empty);$('report').open=false;render()}};
+render();
+</script></body></html>
