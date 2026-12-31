@@ -8,11 +8,13 @@ Open [Quadratics](https://zmehonjic-ux.github.io/STEMezy-Demo/learn/quadratics.h
 
 ### From a film to an exercise
 
+The pyramid film is live. Its description opens both the pyramid investigation and the construction challenge. The other four films are in production. For the planned Shorts, follow the QR code on screen. The missing 115 m leads to the pyramid, and both algebra clips lead to the quadratic formula exercise.
+
 These are the permanent exercise destinations for video descriptions and QR codes. The table also covers episodes in production. A link opens an activity, even if the film has yet to premiere.
 
 | Episode | Try it yourself |
 |---|---|
-| Where Did 115 Metres Go? | [Find where the pyramid shadow starts](https://zmehonjic-ux.github.io/STEMezy-Demo/learn/thales.html?lesson=thales&activity=pyramid) |
+| [How to Measure a Pyramid With a Stick](https://youtu.be/brESGgRquvs) | [Find where the pyramid shadow starts](https://zmehonjic-ux.github.io/STEMezy-Demo/learn/thales.html?lesson=thales&activity=pyramid) |
 | Thales Practice | [Divide any segment into five equal parts without measuring](https://zmehonjic-ux.github.io/STEMezy-Demo/practice/thales/). Try seven parts, then a 2 to 3 ratio. |
 | One Shot, Two Answers | [Open the basketball investigation](https://zmehonjic-ux.github.io/STEMezy-Demo/learn/quadratics.html#basketball) |
 | Quadratic Formula | [Compare three parabolas](https://zmehonjic-ux.github.io/STEMezy-Demo/practice/01/). Keep a = 1 and b = −4. Try c = 3, 4 and 5. |
