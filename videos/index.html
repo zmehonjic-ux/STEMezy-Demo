@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Watch STEMezy's complete library of published STEM lessons and Shorts with E and Zy. Then explore the interactive activities.">
+<title>Video library | STEMezy</title>
+<style>
+:root{color-scheme:light;--navy:#112548;--muted:#435467;--teal:#00675f;--line:#ced4d4;--paper:#faf9f4;--gold:#ffda82}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font:17px/1.55 system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cf6c09;outline-offset:4px}
+.wrap,header,footer{width:min(1110px,92%);margin:auto}.skip{position:absolute;left:12px;top:-90px;background:var(--navy);color:white;padding:12px 16px;z-index:10}.skip:focus{top:12px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:7px;text-decoration:none;font-size:26px;font-weight:750;letter-spacing:-1.4px;white-space:nowrap}.brand span{color:#00766c}.brand-logo{width:38px;height:38px;flex:none}nav{display:flex;flex-wrap:wrap;align-items:center;gap:16px;font-size:15px;font-weight:650}nav a{text-decoration:none}nav a:hover,nav a[aria-current]{text-decoration:underline}
+.hero{padding:54px 0 30px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}.eyebrow{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;color:var(--teal);display:block}h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,6vw,76px);line-height:1;letter-spacing:-.055em;margin:12px 0 16px}h2{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.04em;line-height:1.13}p{color:var(--muted)}.hero p{max-width:55ch}.jump-card{padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;gap:8px}.jump-card a{font-weight:700;color:var(--teal)}.note{font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:20px;background:#eaf2ee;border:1px solid #d4e0db;border-radius:16px;margin-bottom:24px}.filters label{font-size:13px;font-weight:700;display:grid;gap:5px;min-width:150px}.filters label:first-child{flex:1;min-width:190px}.filters select,.filters input{max-width:100%;background:white;border:1px solid #9db4ad;color:var(--navy);border-radius:8px;padding:9px 10px}.filters input{width:100%}.filters button{padding:9px 14px;border:1px solid #809c94;border-radius:8px;color:var(--teal);background:white;font-size:15px;font-weight:700}.filters[hidden],section[hidden],article[hidden],button[hidden]{display:none!important}
+.results{font-size:14px;margin:4px 0 22px}.group{padding:0 0 40px}.group-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;gap:12px}.group-head p{font-size:14px}.catalogue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#full-lessons .catalogue{grid-template-columns:repeat(2,minmax(0,1fr))}
+.video-card{background:white;border:1px solid #d5ddda;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 6px 18px #10274b06}.video-link{display:block;text-decoration:none}.video-link:hover h3{text-decoration:underline}.thumb{position:relative;background:linear-gradient(145deg,#103935,#10274b);aspect-ratio:16/9;overflow:hidden}.thumb img{display:block;width:100%;height:100%;object-fit:cover}.badge{position:absolute;right:8px;bottom:8px;background:#112548eb;color:white;border-radius:6px;font-size:12px;font-weight:750;padding:4px 7px}.video-card h3{line-height:1.25;font-size:18px;letter-spacing:-.018em;padding:13px 14px 5px;overflow-wrap:anywhere}.topic{font-size:13px;padding:0 14px 8px;color:#526879}.actions{margin-top:auto;display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:10px 14px 14px}.actions a,.lesson-link{font-size:14px;font-weight:700;color:var(--teal)}.actions button{border:1px solid #8cae9f;color:var(--teal);background:white;border-radius:7px;padding:7px 9px;font-size:13px;font-weight:650}.actions button:hover{background:#d8f5eb}.lesson-link{padding:10px 14px;background:#f1f9f6;border-top:1px solid #dce6e1;display:block}.lesson-link:hover{background:#dcf3e9}
+.player{background:#10274b;color:white;border-radius:17px;padding:22px;margin:0 0 22px;text-align:center}.player-head{display:flex;gap:15px;justify-content:space-between;align-items:start;text-align:left}.player h2{font-size:24px}.player button{padding:7px 12px;background:var(--gold);color:var(--navy);border:1px solid var(--gold);border-radius:7px;white-space:nowrap;font-weight:700}.player p{color:#dce9f5;font-size:14px;margin:12px auto;max-width:60ch}.watch-frame{width:min(100%,780px);aspect-ratio:16/9;border:0;border-radius:8px;background:#0b1932;display:block;margin:14px auto}.player.is-short .watch-frame{width:min(100%,330px);aspect-ratio:9/16}.player a{color:white}
+footer{border-top:1px solid var(--line);padding:26px 0 38px;font-size:14px;color:var(--muted)}footer a{font-weight:650}
+@media(max-width:850px){.catalogue{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr;gap:18px;padding-top:38px}header{flex-wrap:wrap}nav{gap:11px}}@media(max-width:480px){.catalogue,#full-lessons .catalogue{grid-template-columns:1fr}.hero{padding-top:28px}nav{font-size:14px}.group-head{align-items:flex-start;flex-direction:column}.filters{padding:12px}.filters label{width:100%;min-width:0}.player{padding:14px}.player-head{flex-direction:column}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to videos</a>
+<header><a class="brand" href="../index.html"><svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#112548" rx="10"/><path d="M28 10H15Q5 17 20 20T25 30H11" stroke="#51ebd5" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="31" cy="8" r="3" fill="#ffda82"/></svg>STEM<span>ezy</span></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../lesson.html">Learn with E &amp; Zy</a><a href="../index.html#practice">STEMezy Lab</a><a href="./index.html" aria-current="page">Video library</a></nav></header>
+<main id="main" class="wrap">
+<section class="hero"><div><span class="eyebrow">STEMezy Studio · Video library</span><h1>Watch. Think. Try.</h1><p>Explore every publicly released STEMezy YouTube lesson and Short. Follow E and Zy from the first question to the experiment, proof or practice.</p></div><div class="jump-card"><span class="eyebrow">After watching</span><a href="../learn/quadratics.html#en">Open the quadratics Lab →</a><a href="../learn/thales.html?lesson=thales&amp;activity=pyramid">Open the Thales Lab →</a><a href="../lesson.html">Learn with E &amp; Zy →</a></div></section>
+<div class="filters" id="filters" hidden><label>Find a video<input id="search" type="search" placeholder="e.g. quadratic, motor, pyramid" autocomplete="off"></label><label>Topic<select id="topic"><option value="">All topics</option><option>Mathematics</option><option>Geometry</option><option value="Physics">Physics &amp; engineering</option><option>Chemistry</option></select></label><label>Format<select id="format"><option value="">All formats</option><option value="lesson">Full lessons</option><option value="short">Shorts</option></select></label><button type="button" id="clear">Reset</button></div>
+<p id="results" class="results" aria-live="polite">23 videos collected from <a href="https://www.youtube.com/@STEMezy">the official STEMezy channel</a>. Thumbnails and video playback are supplied by YouTube.</p>
+<section class="player" id="watch" aria-labelledby="watch-title" hidden><div class="player-head"><h2 id="watch-title" tabindex="-1">Watch video</h2><button type="button" id="close-player">Close player</button></div><p>Video playback uses YouTube's privacy-enhanced embedded player. <a id="watch-link" href="https://www.youtube.com/@STEMezy">Open on YouTube instead ↗</a></p><iframe id="watch-frame" class="watch-frame" title="STEMezy video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></section>
+<section class="group" id="full-lessons"><div class="group-head"><h2>Full lessons</h2><p>Watch the complete explanations</p></div><div class="catalogue">
+      <article class="video-card" data-topic="Mathematics" data-format="lesson" data-title="Solving Incomplete Quadratic Equations: Square Roots and Factoring | Practice 02">
+        <a class="video-link" href="https://www.youtube.com/watch?v=4rrMPyDzIso" aria-label="Watch Solving Incomplete Quadratic Equations: Square Roots and Factoring | Practice 02 on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/4rrMPyDzIso/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Full lesson</span></div>
+          <h3>Solving Incomplete Quadratic Equations: Square Roots and Factoring | Practice 02</h3>
+        </a>
+        <p class="topic">Mathematics <span aria-hidden="true">·</span> Full lesson</p>
+        <div class="actions"><a href="https://www.youtube.com/watch?v=4rrMPyDzIso">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="4rrMPyDzIso" aria-label="Play Solving Incomplete Quadratic Equations: Square Roots and Factoring | Practice 02 on this page" hidden>Play here</button></div>
+        <a class="lesson-link" href="../practice/02/">Practice 02: choose a problem or review the steps <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="video-card" data-topic="Mathematics" data-format="lesson" data-title="Quadratic Equations in Real Life: The Basketball Shot | STEMezy">
+        <a class="video-link" href="https://www.youtube.com/watch?v=i7IfBlYXiAw" aria-label="Watch Quadratic Equations in Real Life: The Basketball Shot | STEMezy on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/i7IfBlYXiAw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">8:33</span></div>
+          <h3>Quadratic Equations in Real Life: The Basketball Shot | STEMezy</h3>
+        </a>
+        <p class="topic">Mathematics <span aria-hidden="true">·</span> Full lesson</p>
+        <div class="actions"><a href="https://www.youtube.com/watch?v=i7IfBlYXiAw">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="i7IfBlYXiAw" aria-label="Play Quadratic Equations in Real Life: The Basketball Shot | STEMezy on this page" hidden>Play here</button></div>
+        <a class="lesson-link" href="../learn/quadratics.html#basketball">Try the basketball investigation <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="video-card" data-topic="Mathematics" data-format="lesson" data-title="Quadratic Formula Explained | Practice 01 with E &amp; Zy">
+        <a class="video-link" href="https://www.youtube.com/watch?v=ndoRqGeG8-k" aria-label="Watch Quadratic Formula Explained | Practice 01 with E &amp; Zy on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/ndoRqGeG8-k/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">7:52</span></div>
+          <h3>Quadratic Formula Explained | Practice 01 with E &amp; Zy</h3>
+        </a>
+        <p class="topic">Mathematics <span aria-hidden="true">·</span> Full lesson</p>
+        <div class="actions"><a href="https://www.youtube.com/watch?v=ndoRqGeG8-k">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="ndoRqGeG8-k" aria-label="Play Quadratic Formula Explained | Practice 01 with E &amp; Zy on this page" hidden>Play here</button></div>
+        <a class="lesson-link" href="../practice/01/">Practice 01: compare parabolas <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="video-card" data-topic="Geometry" data-format="lesson" data-title="How to Measure a Pyramid With a Stick (Thales’ Theorem)">
+        <a class="video-link" href="https://www.youtube.com/watch?v=brESGgRquvs" aria-label="Watch How to Measure a Pyramid With a Stick (Thales’ Theorem) on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/brESGgRquvs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">9:17</span></div>
+          <h3>How to Measure a Pyramid With a Stick (Thales’ Theorem)</h3>
+        </a>
+        <p class="topic">Geometry <span aria-hidden="true">·</span> Full lesson</p>
+        <div class="actions"><a href="https://www.youtube.com/watch?v=brESGgRquvs">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="brESGgRquvs" aria-label="Play How to Measure a Pyramid With a Stick (Thales’ Theorem) on this page" hidden>Play here</button></div>
+        <a class="lesson-link" href="../learn/thales.html?lesson=thales&amp;activity=pyramid">Try the pyramid investigation <span aria-hidden="true">→</span></a>
+      </article>
+</div></section>
+<section class="group" id="shorts"><div class="group-head"><h2>Shorts</h2><p>One curious question at a time</p></div><div class="catalogue">
+      <article class="video-card" data-topic="Mathematics" data-format="short" data-title="The Discriminant: Avoid This Common Mistake">
+        <a class="video-link" href="https://www.youtube.com/shorts/AQVDi1a5l24" aria-label="Watch The Discriminant: Avoid This Common Mistake on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/AQVDi1a5l24/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>The Discriminant: Avoid This Common Mistake</h3>
+        </a>
+        <p class="topic">Mathematics <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/AQVDi1a5l24">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="AQVDi1a5l24" aria-label="Play The Discriminant: Avoid This Common Mistake on this page" hidden>Play here</button></div>
+        <a class="lesson-link" href="../practice/01/">Practice the quadratic formula <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="video-card" data-topic="Geometry" data-format="short" data-title="The Missing 115 Metres: How Tall Is the Pyramid?">
+        <a class="video-link" href="https://www.youtube.com/shorts/rXcAcqW6qc8" aria-label="Watch The Missing 115 Metres: How Tall Is the Pyramid? on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/rXcAcqW6qc8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>The Missing 115 Metres: How Tall Is the Pyramid?</h3>
+        </a>
+        <p class="topic">Geometry <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/rXcAcqW6qc8">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="rXcAcqW6qc8" aria-label="Play The Missing 115 Metres: How Tall Is the Pyramid? on this page" hidden>Play here</button></div>
+        <a class="lesson-link" href="../learn/thales.html?lesson=thales&amp;activity=pyramid">Explore the pyramid <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="video-card" data-topic="Geometry" data-format="short" data-title="How Does 7.2° Become 40,000 km?">
+        <a class="video-link" href="https://www.youtube.com/shorts/mwBVyJd0OGA" aria-label="Watch How Does 7.2° Become 40,000 km? on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/mwBVyJd0OGA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>How Does 7.2° Become 40,000 km?</h3>
+        </a>
+        <p class="topic">Geometry <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/mwBVyJd0OGA">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="mwBVyJd0OGA" aria-label="Play How Does 7.2° Become 40,000 km? on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Physics" data-format="short" data-title="How Do 100 Newtons Become 10,000?">
+        <a class="video-link" href="https://www.youtube.com/shorts/Rq45CXpsjTU" aria-label="Watch How Do 100 Newtons Become 10,000? on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/Rq45CXpsjTU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>How Do 100 Newtons Become 10,000?</h3>
+        </a>
+        <p class="topic">Physics &amp; engineering <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/Rq45CXpsjTU">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="Rq45CXpsjTU" aria-label="Play How Do 100 Newtons Become 10,000? on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Chemistry" data-format="short" data-title="Why Are Fireworks Different Colors? | Happy New Year 2027">
+        <a class="video-link" href="https://www.youtube.com/shorts/f9xOQ00SLMo" aria-label="Watch Why Are Fireworks Different Colors? | Happy New Year 2027 on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/f9xOQ00SLMo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>Why Are Fireworks Different Colors? | Happy New Year 2027</h3>
+        </a>
+        <p class="topic">Chemistry <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/f9xOQ00SLMo">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="f9xOQ00SLMo" aria-label="Play Why Are Fireworks Different Colors? | Happy New Year 2027 on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Physics" data-format="short" data-title="No Magnet Touches This Wire. Why Does It Move?">
+        <a class="video-link" href="https://www.youtube.com/shorts/hLamPDdv2B4" aria-label="Watch No Magnet Touches This Wire. Why Does It Move? on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/hLamPDdv2B4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>No Magnet Touches This Wire. Why Does It Move?</h3>
+        </a>
+        <p class="topic">Physics &amp; engineering <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/hLamPDdv2B4">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="hLamPDdv2B4" aria-label="Play No Magnet Touches This Wire. Why Does It Move? on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Physics" data-format="short" data-title="Can She Really Lift a Car With One Hand?">
+        <a class="video-link" href="https://www.youtube.com/shorts/0numb7ebln8" aria-label="Watch Can She Really Lift a Car With One Hand? on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/0numb7ebln8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>Can She Really Lift a Car With One Hand?</h3>
+        </a>
+        <p class="topic">Physics &amp; engineering <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/0numb7ebln8">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="0numb7ebln8" aria-label="Play Can She Really Lift a Car With One Hand? on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Geometry" data-format="short" data-title="A Pyramid Hides Most of Its Own Shadow">
+        <a class="video-link" href="https://www.youtube.com/shorts/gW_pNoS9O38" aria-label="Watch A Pyramid Hides Most of Its Own Shadow on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/gW_pNoS9O38/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>A Pyramid Hides Most of Its Own Shadow</h3>
+        </a>
+        <p class="topic">Geometry <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/gW_pNoS9O38">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="gW_pNoS9O38" aria-label="Play A Pyramid Hides Most of Its Own Shadow on this page" hidden>Play here</button></div>
+        <a class="lesson-link" href="../learn/thales.html?lesson=thales&amp;activity=pyramid">Explore the pyramid <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="video-card" data-topic="Physics" data-format="short" data-title="No Battery. So What Lights This Bulb?">
+        <a class="video-link" href="https://www.youtube.com/shorts/PqU4uZYBd5M" aria-label="Watch No Battery. So What Lights This Bulb? on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/PqU4uZYBd5M/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>No Battery. So What Lights This Bulb?</h3>
+        </a>
+        <p class="topic">Physics &amp; engineering <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/PqU4uZYBd5M">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="PqU4uZYBd5M" aria-label="Play No Battery. So What Lights This Bulb? on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Physics" data-format="short" data-title="Perpetuum mobile - Can a Motor and Generator Power Each Other Forever?">
+        <a class="video-link" href="https://www.youtube.com/shorts/dLJlcMGq4II" aria-label="Watch Perpetuum mobile - Can a Motor and Generator Power Each Other Forever? on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/dLJlcMGq4II/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>Perpetuum mobile - Can a Motor and Generator Power Each Other Forever?</h3>
+        </a>
+        <p class="topic">Physics &amp; engineering <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/dLJlcMGq4II">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="dLJlcMGq4II" aria-label="Play Perpetuum mobile - Can a Motor and Generator Power Each Other Forever? on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Geometry" data-format="short" data-title="Same Sun, Different Shadows. Why?">
+        <a class="video-link" href="https://www.youtube.com/shorts/syttb6Meocs" aria-label="Watch Same Sun, Different Shadows. Why? on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/syttb6Meocs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>Same Sun, Different Shadows. Why?</h3>
+        </a>
+        <p class="topic">Geometry <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/syttb6Meocs">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="syttb6Meocs" aria-label="Play Same Sun, Different Shadows. Why? on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Physics" data-format="short" data-title="Free Electricity? This Is What Happens ⚡">
+        <a class="video-link" href="https://www.youtube.com/shorts/2mx3KC7Am_M" aria-label="Watch Free Electricity? This Is What Happens ⚡ on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/2mx3KC7Am_M/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>Free Electricity? This Is What Happens ⚡</h3>
+        </a>
+        <p class="topic">Physics &amp; engineering <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/2mx3KC7Am_M">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="2mx3KC7Am_M" aria-label="Play Free Electricity? This Is What Happens ⚡ on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Geometry" data-format="short" data-title="He Measured Earth with a Shadow 🌍">
+        <a class="video-link" href="https://www.youtube.com/shorts/QNW-FaqmOEA" aria-label="Watch He Measured Earth with a Shadow 🌍 on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/QNW-FaqmOEA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>He Measured Earth with a Shadow 🌍</h3>
+        </a>
+        <p class="topic">Geometry <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/QNW-FaqmOEA">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="QNW-FaqmOEA" aria-label="Play He Measured Earth with a Shadow 🌍 on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Physics" data-format="short" data-title="How Can One Hand Lift a Car?">
+        <a class="video-link" href="https://www.youtube.com/shorts/pBqOAm6PspY" aria-label="Watch How Can One Hand Lift a Car? on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/pBqOAm6PspY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>How Can One Hand Lift a Car?</h3>
+        </a>
+        <p class="topic">Physics &amp; engineering <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/pBqOAm6PspY">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="pBqOAm6PspY" aria-label="Play How Can One Hand Lift a Car? on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Geometry" data-format="short" data-title="How to Measure a Pyramid With a Stick | STEMezy">
+        <a class="video-link" href="https://www.youtube.com/shorts/eXoBrnxlksY" aria-label="Watch How to Measure a Pyramid With a Stick | STEMezy on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/eXoBrnxlksY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>How to Measure a Pyramid With a Stick | STEMezy</h3>
+        </a>
+        <p class="topic">Geometry <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/eXoBrnxlksY">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="eXoBrnxlksY" aria-label="Play How to Measure a Pyramid With a Stick | STEMezy on this page" hidden>Play here</button></div>
+        <a class="lesson-link" href="../practice/thales/">Try a geometric construction <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="video-card" data-topic="Geometry" data-format="short" data-title="How One Shadow Revealed the Size of Earth | STEMezy">
+        <a class="video-link" href="https://www.youtube.com/shorts/SsEqCOKoBtw" aria-label="Watch How One Shadow Revealed the Size of Earth | STEMezy on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/SsEqCOKoBtw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>How One Shadow Revealed the Size of Earth | STEMezy</h3>
+        </a>
+        <p class="topic">Geometry <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/SsEqCOKoBtw">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="SsEqCOKoBtw" aria-label="Play How One Shadow Revealed the Size of Earth | STEMezy on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Physics" data-format="short" data-title="Electric Motor vs Generator: Can One Machine Do Both? | STEMezy">
+        <a class="video-link" href="https://www.youtube.com/shorts/1uzGSC1s5AU" aria-label="Watch Electric Motor vs Generator: Can One Machine Do Both? | STEMezy on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/1uzGSC1s5AU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>Electric Motor vs Generator: Can One Machine Do Both? | STEMezy</h3>
+        </a>
+        <p class="topic">Physics &amp; engineering <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/1uzGSC1s5AU">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="1uzGSC1s5AU" aria-label="Play Electric Motor vs Generator: Can One Machine Do Both? | STEMezy on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Physics" data-format="short" data-title="How an Electric Generator Works in 3D | STEMezy with E">
+        <a class="video-link" href="https://www.youtube.com/shorts/8JasnhqJ9Bg" aria-label="Watch How an Electric Generator Works in 3D | STEMezy with E on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/8JasnhqJ9Bg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>How an Electric Generator Works in 3D | STEMezy with E</h3>
+        </a>
+        <p class="topic">Physics &amp; engineering <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/8JasnhqJ9Bg">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="8JasnhqJ9Bg" aria-label="Play How an Electric Generator Works in 3D | STEMezy with E on this page" hidden>Play here</button></div>
+
+      </article>
+      <article class="video-card" data-topic="Physics" data-format="short" data-title="How an Electric Motor Works in 3D | STEMezy with Zy">
+        <a class="video-link" href="https://www.youtube.com/shorts/GMFrV0rxC8k" aria-label="Watch How an Electric Motor Works in 3D | STEMezy with Zy on YouTube">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/GMFrV0rxC8k/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge">Short</span></div>
+          <h3>How an Electric Motor Works in 3D | STEMezy with Zy</h3>
+        </a>
+        <p class="topic">Physics &amp; engineering <span aria-hidden="true">·</span> YouTube Short</p>
+        <div class="actions"><a href="https://www.youtube.com/shorts/GMFrV0rxC8k">Watch on YouTube <span aria-hidden="true">↗</span></a><button type="button" class="play-here" data-id="GMFrV0rxC8k" aria-label="Play How an Electric Motor Works in 3D | STEMezy with Zy on this page" hidden>Play here</button></div>
+
+      </article>
+</div></section>
+<p id="empty" class="results" hidden>No matching videos. Change the filters or choose Reset.</p>
+</main>
+<footer>STEMezy · <a href="../index.html">Home</a> · <a href="../index.html#physics">Six original films</a> · <a href="https://www.youtube.com/@STEMezy">YouTube channel ↗</a></footer>
+<script>
+(() => {
+ const cards=[...document.querySelectorAll('.video-card')],groups=[...document.querySelectorAll('.group')],search=document.getElementById('search'),topic=document.getElementById('topic'),format=document.getElementById('format'),results=document.getElementById('results'),empty=document.getElementById('empty'),watch=document.getElementById('watch'),frame=document.getElementById('watch-frame'),watchTitle=document.getElementById('watch-title'),watchLink=document.getElementById('watch-link');
+ let lastTrigger=null;
+ const filter=()=>{
+   const query=search.value.trim().toLowerCase();
+   for(const card of cards){card.hidden=!(card.dataset.title.toLowerCase().includes(query)||card.dataset.topic.toLowerCase().includes(query))||(topic.value!==''&&card.dataset.topic!==topic.value)||(format.value!==''&&card.dataset.format!==format.value);}
+   const count=cards.filter(c=>!c.hidden).length;groups.forEach(g=>{g.hidden=![...g.querySelectorAll('.video-card')].some(c=>!c.hidden);});empty.hidden=count!==0;
+   results.textContent=count+' of '+cards.length+' published videos. Thumbnails and playback are supplied by YouTube.';
+ };
+ document.getElementById('filters').hidden=false;
+ search.addEventListener('input',filter);topic.addEventListener('change',filter);format.addEventListener('change',filter);
+ document.getElementById('clear').addEventListener('click',()=>{search.value=topic.value=format.value='';filter();search.focus();});
+ for(const trigger of document.querySelectorAll('.play-here')){
+   trigger.hidden=false;
+   trigger.addEventListener('click',()=>{const card=trigger.closest('.video-card'),id=trigger.dataset.id; if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
+     lastTrigger=trigger;watchTitle.textContent=card.dataset.title;watchLink.href=card.querySelector('.video-link').href;
+     frame.title=card.dataset.title+' — YouTube player';watch.classList.toggle('is-short',card.dataset.format==='short');frame.src='https://www.youtube-nocookie.com/embed/'+id;watch.hidden=false;watch.scrollIntoView({block:'start'});watchTitle.focus({preventScroll:true});
+   });
+ }
+ document.getElementById('close-player').addEventListener('click',()=>{frame.removeAttribute('src');watch.hidden=true;if(lastTrigger&&!lastTrigger.closest('.video-card').hidden)lastTrigger.focus();});
+})();
+</script>
+</body>
+</html>

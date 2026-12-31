@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>STEMezy | Interactive maths and physics</title>
-<meta name="description" content="Solve incomplete quadratic equations with two animated teachers. Try the practice lab and explore six short films about physics, engineering and geometry.">
+<meta name="description" content="Learn with E & Zy, explore interactive STEMezy Lab investigations, practise quadratic equations and watch the full STEMezy video library.">
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#faf9f4;color:#112548;font:17px/1.55 system-ui,sans-serif}main,header,footer{width:min(1110px,90%);margin:auto}header,nav,.brand{display:flex;align-items:center;gap:24px}header{justify-content:space-between;padding:20px 0;border-bottom:1px solid #ced4d4}a{color:inherit;text-underline-offset:5px}nav a,.brand{text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}.brand{font-size:26px;letter-spacing:-1.4px;gap:0}.brand span{color:#00766c}.brand svg{margin-right:9px}nav{font-size:15px}
 section{padding:clamp(38px,6vw,84px) 0;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;border-bottom:1px solid #ced4d4}h1,h2{line-height:1.06;letter-spacing:-.05em;margin:16px 0}h1{font-size:clamp(42px,5.1vw,69px)}h2{font-size:clamp(32px,3.8vw,50px)}p{color:#435467;max-width:52ch}small{display:block;color:#08675f;text-transform:uppercase;font-size:12px;letter-spacing:.13em;font-weight:750}.cta{display:inline-block;background:#10274b;color:white;text-decoration:none;padding:14px 22px;border-radius:10px;font-weight:650;margin:10px 0}.cta:hover{background:#00675f}.note{font-size:14px;margin:6px 0}.board{background-color:#103935;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:29px 29px;padding:clamp(22px,3vw,40px);border-radius:18px;color:white;text-align:center;box-shadow:0 8px 0 #c8925b,0 24px 35px -22px #162e37a0}.board small{color:#99e6d4}.eq{font:italic 62px Georgia,serif;margin:22px auto}.choices{display:flex;gap:10px;justify-content:center}button{font:600 18px system-ui;color:white;border:1px solid #90b9af;border-radius:9px;background:#184b45;min-width:24%;padding:11px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#ffda82;color:#153c36}#reply{display:grid;place-items:center;color:#ffedbf;font-size:16px;min-height:5em;margin:13px 0 0}video{width:min(100%,300px);aspect-ratio:9/16;border-radius:20px;justify-self:center;background:#10274b}footer{padding:32px 0;font-size:14px}a:focus-visible,button:focus-visible{outline:3px solid #ea8c33;outline-offset:4px}
@@ -20,27 +20,49 @@ section{padding:clamp(38px,6vw,84px) 0;display:grid;grid-template-columns:1fr 1f
 .films a:hover{border-color:#00766c}
 @media(max-width:760px){#physics{grid-template-columns:1fr;padding:28px 0}.cinema{padding:10px}#film{width:min(100%,33vh)}.films a{padding:6px;column-gap:6px;font-size:13px}.films{gap:6px}.guide h2{margin:9px 0}}
 @media(max-width:360px){.films{grid-template-columns:1fr}}
+
+/* Two learning experiences and a complete video catalogue. */
+header{flex-wrap:wrap;gap:18px}nav{flex-wrap:wrap;gap:16px}nav a:last-child{display:inline}
+.app-section{grid-template-columns:1fr;gap:24px}.app-section>div:first-child p{max-width:70ch}.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.app-card{border:1px solid #ced4d4;border-radius:18px;padding:24px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;min-width:0}.app-card h3{font-size:clamp(24px,2.5vw,32px);margin:12px 0;letter-spacing:-.035em;line-height:1.13}.app-card p{margin:7px 0}.app-card .cta{margin-top:auto}.app-card a:not(.cta){color:#00675f;font-weight:650}
+.second-cta{display:inline-block;border:1px solid #0c6b61;color:#00675f;border-radius:10px;padding:13px 21px;text-decoration:none;font-weight:700;margin:4px 0}.second-cta:hover{background:#d8f5eb}
+.video-intro{grid-template-columns:1fr;gap:18px}.video-intro h2{margin:12px 0}.video-intro p{max-width:66ch}.featured-films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.featured-card{border-radius:14px;overflow:hidden;background:white;border:1px solid #cad7d5;display:flex;flex-direction:column;min-width:0}.featured-card>a{display:block;text-decoration:none}.featured-card>a:hover h3{text-decoration:underline}.featured-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#10274b}.featured-card h3{font:650 19px/1.3 system-ui,sans-serif;letter-spacing:-.02em;margin:14px 15px 8px}.featured-card .activity{font-size:14px;font-weight:650;color:#00675f;padding:12px 15px;margin-top:auto;border-top:1px solid #d4e5dd;background:#f1f9f6}.featured-card .activity:hover{background:#d8f5eb}
+@media(max-width:760px){.app-grid,.featured-films{grid-template-columns:1fr}nav{gap:12px}.app-card{padding:20px}}
 </style></head><body>
-<header><a class="brand" href="./"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" fill="#112548" rx="10"/><path d="M28 10H15Q5 17 20 20T25 30H11" stroke="#51ebd5" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="31" cy="8" r="3" fill="#ffda82"/></svg>STEM<span>ezy</span></a><nav><a href="#practice">Try Lab</a><a href="#physics">Films</a><a href="#teaching">Teaching</a><a href="#about">About</a></nav></header>
+<header><a class="brand" href="./"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" fill="#112548" rx="10"/><path d="M28 10H15Q5 17 20 20T25 30H11" stroke="#51ebd5" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="31" cy="8" r="3" fill="#ffda82"/></svg>STEM<span>ezy</span></a><nav aria-label="Main navigation"><a href="#apps">Learn and practise</a><a href="#practice">STEMezy Lab</a><a href="videos/index.html">All videos</a><a href="#physics">Interactive films</a><a href="#teaching">Teaching</a><a href="#about">About</a></nav></header>
 <main><section><div><small>Interactive classroom &nbsp; / &nbsp; Algebra</small><h1>One answer.<br>Is it enough?</h1><p>Solve incomplete quadratic equations with two animated teachers at one board. Your answers shape their next questions.</p>
-<a class="cta" href="lesson.html">Start the lesson &nbsp; →</a><p class="note">English voice and captions · No sign-in</p><p class="note">Lesson attempts stay in this browser.</p></div>
+<a class="cta" href="lesson.html">Learn with E &amp; Zy &nbsp; →</a> <a class="second-cta" href="#apps">Explore both apps</a><p class="note">English voice and captions · No sign-in</p><p class="note">Lesson attempts stay in this browser.</p></div>
 <div class="board"><small>Try a question</small><div class="eq">x² = 16</div>Which values solve the equation?<div class="choices" style="margin-top:18px"><button>4</button><button>−4</button><button>4 and −4</button></div><p id="reply" aria-live="polite">Choose an answer to get feedback.</p></div></section>
+<section id="apps" class="app-section" aria-labelledby="apps-title">
+<div><small>Two ways to learn</small><h2 id="apps-title">Choose your classroom.</h2><p>Learn through an animated conversation with E and Zy, then investigate the mathematics and practise independently in STEMezy Lab.</p></div>
+<div class="app-grid">
+<div class="app-card"><small>Learn with E &amp; Zy</small><h3>Interactive classroom</h3><p>Solve incomplete quadratic equations with two animated teachers. Test an answer, respond to their questions and revise your reasoning.</p><a class="cta" href="lesson.html">Start the interactive lesson →</a><p class="note">English voice and captions · No account</p></div>
+<div class="app-card"><small>STEMezy Lab</small><h3>Investigate and practise</h3><p>Experiment with interactive graphs, explore geometry and check your solutions at your own pace.</p><p><a href="learn/quadratics.html#en">Quadratics Lab</a> · <a href="learn/thales.html?lesson=thales&amp;activity=pyramid">Thales’ theorem Lab</a></p><a class="cta" href="lab.html">Open the practice lab →</a><p class="note">English and Serbian · No account · Teacher view in the practice lab</p></div>
+</div>
+</section>
 <section id="practice">
-<div><small>STEMezy Lab · Open beta preview</small><h2>Try two more<br>equations.</h2>
+<div><small>STEMezy Lab · Video practice</small><h2>Try two more<br>equations.</h2>
 <p>Can you find every real root? Try the two problems from <em>Where Did Zero Go?</em> on your own, or ask E and Zy to walk you through the steps.</p>
 <a class="cta" href="practice/02/index.html">Open Practice 02 &nbsp; →</a>
-<p class="note">No sign-in required · Feedback is optional</p></div>
+<p class="note">No sign-in required</p></div>
 <div><small>Explore the lessons</small><h3><a href="learn/quadratics.html#en">Quadratic equations →</a></h3><p>Explore graphs, solve equations and check your reasoning.</p>
 <p><a href="learn/quadratics.html#basketball">Try the basketball shot</a> · <a href="practice/01/index.html">Practice the quadratic formula</a></p>
 <h3><a href="learn/thales.html?lesson=thales&amp;activity=pyramid">Thales’ theorem →</a></h3><p>Explore a pyramid, test a conjecture and build a proof.</p>
 <p><a href="https://youtu.be/brESGgRquvs">Watch How to Measure a Pyramid With a Stick</a></p>
 <p><a href="practice/thales/index.html">Divide a segment into equal parts without measuring →</a></p>
-<p>Want to help us test the Lab? <a href="learn/feedback.html#quadratics/en">Preview the feedback form</a>. Submissions are closed in this preview.</p></div>
+<p class="note">Practice history stays in your browser. Feedback submission is currently disabled.</p></div>
 </section>
 <section id="lab"><div><small>STEMezy Lab &nbsp; / &nbsp; 1-minute demo</small><h2>Right product.<br>Wrong roots?</h2><p>Two numbers multiply to 6. Does that make them the roots of x² − 5x + 6 = 0?</p><a class="cta" href="lab.html">Try the Lab &nbsp; →</a><p class="note">English and Serbian · No installation or sign-in</p></div><div><small>From a first try to a fresh problem</small><p>Enter <strong>1; 6</strong> to see the feedback. Revise your answer and choose an explanation. Then solve a different equation on your own.</p><p>Open <strong>Teacher view</strong> to see which answers followed a prompt and which came independently. The record clears when you reload.</p></div></section>
+<section id="videos" class="video-intro" aria-labelledby="all-films-title">
+<div><small>STEMezy Studio</small><h2 id="all-films-title">Watch the films. Try the ideas.</h2><p>Watch the full lessons with E and Zy, then open the relevant activity to try the mathematics yourself. The complete catalogue also includes our published science and mathematics Shorts.</p><a class="cta" href="videos/index.html">Browse all 23 published videos →</a></div>
+<div class="featured-films">
+<article class="featured-card"><a href="https://www.youtube.com/watch?v=4rrMPyDzIso"><img src="https://i.ytimg.com/vi/4rrMPyDzIso/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><h3>Solving Incomplete Quadratic Equations: Square Roots and Factoring | Practice 02</h3></a><a class="activity" href="practice/02/">Practice 02: choose a problem or review the steps →</a></article>
+<article class="featured-card"><a href="https://www.youtube.com/watch?v=i7IfBlYXiAw"><img src="https://i.ytimg.com/vi/i7IfBlYXiAw/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><h3>Quadratic Equations in Real Life: The Basketball Shot | STEMezy</h3></a><a class="activity" href="learn/quadratics.html#basketball">Try the basketball investigation →</a></article>
+<article class="featured-card"><a href="https://www.youtube.com/watch?v=ndoRqGeG8-k"><img src="https://i.ytimg.com/vi/ndoRqGeG8-k/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><h3>Quadratic Formula Explained | Practice 01 with E &amp; Zy</h3></a><a class="activity" href="practice/01/">Practice 01: compare parabolas →</a></article>
+<article class="featured-card"><a href="https://www.youtube.com/watch?v=brESGgRquvs"><img src="https://i.ytimg.com/vi/brESGgRquvs/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><h3>How to Measure a Pyramid With a Stick (Thales’ Theorem)</h3></a><a class="activity" href="learn/thales.html?lesson=thales&amp;activity=pyramid">Try the pyramid investigation →</a></article>
+</div></section>
 <section id="physics" aria-labelledby="films-title">
 <div class="cinema"><video id="film" src="motor.mp4" poster="motor-cover.jpg" controls playsinline preload="none" aria-label="Electric motor"></video></div>
-<div class="guide"><small id="number">STEMezy Studio · Film 01 / 06</small>
+<div class="guide"><small id="number">STEMezy Studio · Interactive Film 01 / 06</small>
 <h2 id="films-title">What keeps the motor turning?</h2><p id="synopsis">Look inside a DC motor. Follow the coil between the magnets and watch what happens when the turning force briefly disappears.</p>
 <details id="prediction"><summary id="prompt">Why doesn’t the rotor stop when the torque drops to zero?</summary><p id="explanation">Inertia carries the moving rotor through that instant. The split-ring commutator reverses the current every half-turn so the torque keeps acting in the same rotational direction.</p></details>
 <div class="films" aria-label="Choose a film"><a id="film-motor" href="#film-motor" aria-current="true"><img src="motor-cover.jpg" width="36" height="48" loading="lazy" alt=""><span>Electric motor</span><time>1:35</time></a>
@@ -52,7 +74,7 @@ section{padding:clamp(38px,6vw,84px) 0;display:grid;grid-template-columns:1fr 1f
 </div></section>
 <section id="teaching"><div><small>Teaching approach</small><h2>Where did zero go?</h2><p>One teacher suggests dividing x² − 5x = 0 by x. The other asks when that step is allowed. Try zero in the original equation before deciding.</p></div><div><p>Dividing by x assumes x ≠ 0. Factoring gives x(x − 5) = 0 and keeps both solutions, 0 and 5.</p><p>The lesson records a first attempt separately from a correction after a hint. A fresh equation gives the learner a chance to try independently.</p><a href="https://github.com/zmehonjic-ux/STEMezy-Lab/blob/main/docs/interactive-quadratics.md">Read the teacher walkthrough ↗</a><p><a href="practice/02/index.html">Try the two video exercises →</a></p></div></section>
 <section id="about"><div><small>About the creator</small><h2>Zlatko Mehonjić</h2></div><div><p>I’ve taught secondary mathematics since 2010. I built STEMezy around questions I ask in class when a student’s answer is correct but incomplete.</p><p class="note">This prototype uses scripted feedback, synthetic voices and AI-assisted development.</p></div></section></main>
-<footer>STEMezy &nbsp; · &nbsp; <a href="lesson.html">Interactive classroom</a> · <a href="lab.html">Practice lab</a></footer>
+<footer>STEMezy &nbsp; · &nbsp; <a href="lesson.html">Learn with E &amp; Zy</a> · <a href="lab.html">STEMezy Lab</a> · <a href="videos/index.html">Video library</a></footer>
 <script>
 const answers=['Four works. Could another number have the same square?','Yes, (−4)² = 16. Have you found every solution?','Both work! Since (x − 4)(x + 4) = 0, these are the only two solutions.'];
 const buttons=document.querySelectorAll('.choices button');
@@ -78,7 +100,7 @@ function chooseFilm(i,scroll){
   chosen=i;
  }
  links.forEach((link,j)=>j===i?link.setAttribute('aria-current','true'):link.removeAttribute('aria-current'));
- for(const [id,value] of Object.entries({number:'STEMezy Studio · Film 0'+(i+1)+' / 06','films-title':title,synopsis:story,prompt:question,explanation:answer}))document.getElementById(id).textContent=value;
+ for(const [id,value] of Object.entries({number:'STEMezy Studio · Interactive Film 0'+(i+1)+' / 06','films-title':title,synopsis:story,prompt:question,explanation:answer}))document.getElementById(id).textContent=value;
  document.getElementById('prediction').open=false;
  if(scroll)gallery.scrollIntoView({block:'start'});
 }
