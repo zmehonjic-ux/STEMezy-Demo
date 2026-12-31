@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Divide a segment without measuring · STEMezy</title>
+<style>
+*{box-sizing:border-box}body{background:#08152a;color:#f1f6ff;margin:auto;padding:18px;max-width:900px;font:17px/1.44 system-ui}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+a,small,output{color:#61efda}a{padding:8px 0}header b{letter-spacing:-1px;font-size:23px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:14px 0}p{margin:12px 0}
+section{border:1px solid #35516a;border-radius:16px;background:#10233d;padding:16px;margin:14px 0}
+svg{display:block;width:100%;max-height:375px;background:#08182b;border-radius:10px;margin:12px 0}
+button,select{font:inherit;border:1px solid #557b98;background:#163653;color:white;min-height:44px;border-radius:9px;padding:8px 14px;cursor:pointer}
+.go{background:#51ead7;color:#061a2d;font-weight:bold}button:disabled{opacity:.45;cursor:default}
+input{accent-color:#51ead7;display:block;width:100%;height:28px}label{flex:1;min-width:122px;font-size:15px}
+#answers{display:flex;flex-wrap:wrap;gap:9px}#note{color:#ffda82}summary{cursor:pointer;padding:10px 0}
+:focus-visible{outline:3px solid #ffda82;outline-offset:3px}
+@media(max-width:520px){body{padding:12px}section{padding:10px}svg{width:calc(100% + 20px);margin-left:-10px}button{padding:8px 10px}}
+</style>
+<header><b>STEM<span style="color:#61efda">ezy</span> Lab</b><a href="../../learn/thales.html?lesson=thales&amp;activity=pyramid">Thales’ theorem →</a></header>
+<main>
+<small>GEOMETRY &nbsp; / &nbsp; CLASSROOM PRACTICE</small>
+<h1>Divide a segment without measuring</h1>
+<p>Use a compass and an unmarked straightedge. Can you make equal parts without knowing the length of AB?</p>
+<section>
+<div class="row"><label>Equal parts <select id="parts"></select></label><label>Length of AB<input id="length" type="range" min="300" max="510" value="455"></label><label>Ray direction<input id="angle" type="range" min="75" max="300" value="210"></label></div>
+<svg viewBox="0 0 600 328" role="img" aria-label="Construction on segment AB" id="board"></svg>
+<div aria-live="polite"><small id="stage"></small><p id="instruction"></p></div>
+<div class="row"><button id="back">Back</button><button id="next" class="go">Draw the ray</button><button id="restart">Reset</button></div>
+</section>
+<section><b id="question"></b><div id="answers" style="margin-top:12px"></div><p id="note" role="status"></p>
+<details id="proof" hidden><summary>Why are the parts equal?</summary><p id="why"></p>
+<p>To copy a parallel on paper, copy the angle at the last mark onto each earlier mark with a compass and straightedge. Use the ray back toward A as the reference and draw on the side containing B.</p></details></section>
+<section id="ratio" hidden><b>Divide AB in the ratio 2 to 3. Which point should you choose, counting from A?</b>
+<div id="picks" class="row" style="margin-top:12px"></div><p id="reply" role="status"></p></section>
+<footer class="row"><a href="../../index.html#practice">All lessons</a><a href="../../learn/feedback.html#thales/en">Preview feedback questions</a></footer>
+<small>Optional feedback preview · Sending is off. Construction choices stay on this page.</small>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+let step=0,marked=0,cuts=0,pick=0
+const parts=el('parts')
+for(let n=2;n<=10;n++)parts.add(new Option(n,n,false,n===5))
+function reset(){step=marked=cuts=pick=0;el('proof').open=false;render()}
+function render(){
+ const n=+parts.value,L=+el('length').value,U=+el('angle').value
+ const P=i=>[44+U*i/n,261-201*i/n], Q=i=>[44+L*i/n,261]
+ const mint='#61efda',gold='#ffda82',white='#f1f6ff'
+ let svg=''
+ function line([x,y],[a,b],color,w=3){svg+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+color+'" stroke-width="'+w+'"/>'}
+ function dot([x,y],color){svg+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'"/>'}
+ function text([x,y],label,color){svg+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-size="23" font-weight="600">'+label+'</text>'}
+ if(step)line(P(0),P(n*1.15),'#849fb7')
+ if(step>=3)line(P(n),Q(n),gold,4)
+ for(let i=1;i<=cuts;i++)line(P(i),Q(i),mint)
+ for(let i=1;i<=marked;i++){
+   dot(P(i),gold)
+   if(i===1||i===n||i===marked||i===cuts)text([P(i)[0]-23,P(i)[1]+5],'P'+i,gold)
+ }
+ line(Q(0),Q(n),white,4)
+ for(let i=1;i<=cuts;i++){dot(Q(i),i===pick?gold:mint);if(i===cuts||n===5)text([Q(i)[0],302],'Q'+i,i===pick?gold:mint)}
+ for(const i of [0,n]){dot(Q(i),white);text([Q(i)[0],302],i?'B':'A',white)}
+ el('board').innerHTML=svg
+ el('board').setAttribute('aria-label','Segment AB. '+marked+' equal steps on the auxiliary ray. '+cuts+' interior division points on AB.'+(step>=3?' P'+n+' is joined to B.':''))
+ const done=cuts===n-1
+ el('stage').textContent='STEP '+(done?5:step===3&&cuts?4:step+1)+' OF 5'
+ el('instruction').textContent=!step?'Start at A. Draw a ray in a different direction from AB.':marked<n?'Keep one compass opening. Step along the ray from A. '+marked+' of '+n+' equal intervals marked.':step===2?'Join the last mark P'+n+' to B.':done?'Move the ray or change AB. Watch which points stay equally spaced.':'Through P'+(cuts+1)+', draw a line parallel to P'+n+'B. Mark its intersection with AB.'
+ el('next').textContent=!step?'Draw the ray':marked<n?'Mark P'+(marked+1):step===2?'Join P'+n+' to B':done?'Start again':'Draw parallel '+(cuts+1)
+ el('back').disabled=!step
+ const q=el('question'),a=el('answers')
+ a.replaceChildren();el('note').textContent='';el('proof').hidden=!done
+ q.textContent=done?'Why do the parallel lines give equal parts?':'How many interior points do you need for '+n+' equal parts?'
+ const opts=done?['The triangles are similar','All triangles are congruent','The ray must equal AB']:[n,n-1,n+1]
+ for(const v of opts){
+   const b=document.createElement('button');b.textContent=v
+   b.onclick=()=>{
+     const ok=done?v===opts[0]:v===n-1
+     el('note').textContent=ok?(done?'Exactly. Equal steps on one ray give equal steps on the other.':'Correct. A and B are already there.'):(done?'Look at the common angle at A and the corresponding angles made by the parallels.':'Two parts share one interior point. Try counting the gaps.')
+     if(done&&ok)el('proof').open=true
+   }
+   a.append(b)
+ }
+ el('why').textContent='For each interior point Qi, triangle APiQi is similar to AP'+n+'B. So AQi / AB = APi / AP'+n+' = i / '+n+'. Consecutive positions differ by 1/'+n+' of AB, including the first and last intervals.'
+ if(!done){el('proof').open=false;pick=0}
+ el('ratio').hidden=!(n===5&&done)
+ el('reply').textContent=pick===2?'Correct. AQ2 is two fifths of AB, leaving three fifths for Q2B.':pick?'Count the gaps. That gives '+pick+' on the left and '+(5-pick)+' on the right.':''
+}
+for(let i=1;i<=4;i++){
+ const button=document.createElement('button');button.textContent='Q'+i
+ button.onclick=()=>{pick=i;render()};el('picks').append(button)
+}
+el('next').onclick=()=>{if(!step)step=1;else if(marked<+parts.value){marked++;if(marked===+parts.value)step=2}else if(step===2)step=3;else if(cuts<+parts.value-1)cuts++;else return reset();render()}
+el('back').onclick=()=>{if(cuts)cuts--;else if(step===3)step=2;else if(marked){marked--;step=1}else step=0;render()}
+parts.onchange=reset;el('restart').onclick=reset
+el('angle').oninput=el('length').oninput=render
+render()
+</script>
+</html>

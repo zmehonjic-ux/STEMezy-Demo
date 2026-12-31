@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>STEMezy Lab · Evaluacija</title>
+<style>
+*{box-sizing:border-box} body{margin:0 auto;padding:24px 16px 56px;max-width:640px;background:#0b192b;color:#f8fafc;font:17px/1.5 system-ui}
+header{display:flex;align-items:center;justify-content:space-between;color:#63e3d2}
+h1{font-size:1.65rem;line-height:1.2}p,small{color:#c3d4e7}button,select,label span{font:inherit;color:inherit;background:#193552;border:1px solid #577795;border-radius:10px;min-height:46px;padding:8px;cursor:pointer}
+select{width:100%;margin-top:6px}fieldset{margin:22px 0;border:0;padding:0;min-width:0}legend{margin-bottom:9px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+label span{display:block;text-align:center}label:last-child{grid-column:1/-1}
+input{position:absolute;opacity:0;width:1px;height:1px}
+input:checked+span,button[type=submit]{background:#63e3d2;color:#092338;font-weight:700}
+input:focus-visible+span,:focus-visible{outline:3px solid #ffc862;outline-offset:2px}
+button[type=submit]{width:100%;margin-top:20px}#msg{color:#ffe196}button:disabled{opacity:.65}
+</style>
+<header><b>STEMezy Lab · 2.2.2</b><button id="lang" type="button">English</button></header>
+<p style="color:#ffe196">Preview only · Submission disabled</p><h1></h1><p id="intro"></p>
+<form autocomplete="off">
+<label><b id="which"></b><select id="lesson" required></select></label>
+<p id="key"></p><div id="questions"></div>
+<label><b id="area"></b><select id="choice"></select></label>
+<p id="privacy"></p><button type="submit" disabled></button>
+</form>
+<p role="status" id="msg"></p>
+<script>
+const $=s=>document.querySelector(s)
+let [topic,language]=location.hash.slice(1).split('/')
+let en=language!=='sr'
+const t=(sr,eng)=>en?eng:sr
+const form=$('form')
+const getAnswers=()=>[1,2,3,4,5].map(i=>Number(new FormData(form).get('q'+i)||0))
+// Never persist survey drafts or share a draft between lessons.
+const drafts=new Map()
+const currentDraft=()=>({old:getAnswers(),area:$('#choice').selectedIndex})
+function render({old=[],area=0}={}){
+ document.documentElement.lang=en?'en':'sr-Latn'
+ $('#lang').textContent=t('English','Srpski')
+ document.title='STEMezy Lab · '+t('Evaluacija','Feedback')
+ $('h1').textContent=t('Kako ti je pomogla lekcija?','How did the lesson help you?')
+ $('#intro').textContent=t('Svako može da učestvuje. Preskoči pitanja koja ti ne odgovaraju.','Everyone is welcome. Skip any question you prefer.')
+ $('#which').textContent=t('Lekcija','Lesson')
+ $('#lesson').innerHTML='<option value="">'+t('Izaberi lekciju','Choose a lesson')+'</option><option value="quadratics">'+t('Kvadratne jednačine','Quadratics')+'</option><option value="thales">'+t('Tales','Thales')+'</option>'
+ if(['quadratics','thales'].includes(topic)) $('#lesson').value=topic
+ $('#key').textContent=t('1 — uopšte se ne slažem · 5 — potpuno se slažem','1 — strongly disagree · 5 — strongly agree')
+ const qs=en?['I understood why each mathematical step was valid.','I had enough time to follow the writing on the board.','The hints helped me find a mistake without giving away the answer.','I could find the exercise mentioned in the video.','I would use this lesson again.']:['Razumem zašto je svaki korak u računu ispravan.','Imao/la sam dovoljno vremena da pratim pisanje na tabli.','Nagoveštaji su mi pomogli da pronađem grešku bez otkrivanja odgovora.','Lako sam pronašao/la zadatak pomenut u videu.','Ponovo bih koristio/la ovu lekciju.']
+ $('#questions').innerHTML=qs.map((q,i)=>'<fieldset><legend>'+q+'</legend><div class="scale">'+[1,2,3,4,5,6].map(v=>'<label><input type="radio" name="q'+(i+1)+'" value="'+v+'" '+(old[i]===v?'checked':'')+'><span>'+(v===6?t('Ne mogu da procenim','Cannot judge'):v)+'</span></label>').join('')+'</div></fieldset>').join('')
+ $('#area').textContent=t('Šta prvo poboljšati?','What should we improve first?')
+ $('#choice').innerHTML=(en?['Skip','Mathematical explanation','Pacing','Readability','Hints','Navigation','No change needed']:['Preskoči','Objašnjenje matematike','Tempo','Čitljivost','Nagoveštaje','Snalaženje u aplikaciji','Nisu potrebne izmene']).map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')
+ $('#choice').selectedIndex=Math.max(0,area)
+ $('#privacy').textContent=t('Ovaj pregled ne šalje i ne čuva odgovore.','This preview does not send or save answers.') // 'Šalju se samo izbori, lekcija i verzija. Aplikacija čuva zbirne brojeve. Ne šalju se tvoji zadaci ni evidencija rada.','Only your selections, lesson and version are sent. The app stores totals. Your exercises and activity history stay private.')
+ $('button[type=submit]').textContent=t('Pošalji ocene','Submit feedback')
+ $('#msg').textContent=''
+}
+$('#lesson').onchange=()=>{
+ drafts.set(topic,currentDraft())
+ topic=$('#lesson').value
+ render(drafts.get(topic))
+}
+$('#lang').onclick=()=>{en=!en;render(currentDraft())}
+form.onsubmit=e=>e.preventDefault()
+render()
+</script></html>
